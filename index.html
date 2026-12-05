@@ -74,7 +74,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 <nav class="nav"><div class="in">
   <a href="#top" aria-label="نمو، الصفحة الرئيسية"><span class="logo"></span></a>
   <ul>
-    <li><a href="#tour">جولة</a></li><li><a href="#features">المميزات</a></li><li><a href="#learn">تعلّم</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">تواصل</a></li>
+    <li><a href="#tour">جولة</a></li><li><a href="#features">المميزات</a></li><li><a href="#desktop">الكمبيوتر</a></li><li><a href="#learn">تعلّم</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">تواصل</a></li>
   </ul>
   <a class="btn g" href="#download">نزّل التطبيق</a>
 </div></nav>
@@ -113,9 +113,9 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
   <div>
     <span class="kick" style="animation:fadeup 1s var(--ease) 1.6s both">تطبيق محاسبة للمحلات الصغيرة</span>
     <h1><span style="--i:0">محلك</span> <span style="--i:1">كله</span><br><span style="--i:2"><em>بجيبتك</em></span></h1>
-    <p class="lead">بيع، مخزون، مصاريف، ديون وتقارير، بالدولار والليرة، على موبايلك وبلا إنترنت. نمو بيطلع باسم محلك، وبيتعلمه الكاشير من أول يوم.</p>
+    <p class="lead">بيع، مخزون، مصاريف، ديون وتقارير، بالدولار والليرة، على موبايلك أو كمبيوترك وبلا إنترنت. نمو بيطلع باسم محلك، وبيتعلمه الكاشير من أول يوم.</p>
     <div class="cta"><a class="btn g" href="#download">نزّل نمو</a><a class="btn" href="#tour">شوف الجولة</a></div>
-    <ul class="tags"><li>دولار وليرة سورية</li><li>مسح باركود بالكاميرا</li><li>فواتير PDF</li><li>صلاحيات للموظفين</li></ul>
+    <ul class="tags"><li>أندرويد وويندوز</li><li>دولار وليرة سورية</li><li>مسح باركود بالكاميرا</li><li>فواتير PDF</li><li>صلاحيات للموظفين</li></ul>
   </div>
   <div class="scene" id="scene">
     <div class="halo"></div><div class="ring"></div>
@@ -178,6 +178,81 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
   </div>
 </div></section>
 
+
+<style>
+.desk .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stagepc{perspective:1600px;margin-top:48px}
+.mon{position:relative;max-width:1080px;margin:auto;transform-origin:50% 100%;will-change:transform}
+.mon .scr{position:relative;border-radius:18px;padding:10px;background:linear-gradient(150deg,#2b4434,#0b1610 45%,#1d3226);box-shadow:0 60px 120px rgba(0,0,0,.65),0 0 0 1px rgba(207,227,187,.22),0 0 80px rgba(166,196,144,.12)}
+.win{border-radius:10px;overflow:hidden;background:#09120d;border:1px solid #000}
+.tb{direction:ltr;display:flex;align-items:center;height:34px;background:#0c1a12;border-bottom:1px solid rgba(207,227,187,.1);font:500 12.5px Alexandria,sans-serif;color:#cfe3bb}
+.tb .ti{display:flex;align-items:center;gap:8px;padding-left:12px;flex:1}.tb .ti i{width:16px;height:16px;border-radius:4px;background:var(--grad)}
+.tb span.c{width:46px;height:34px;display:grid;place-items:center;color:#9db2a1}.tb span.c:last-child:hover{background:#c42b1c;color:#fff}
+.win .vw{position:relative;aspect-ratio:1200/760}
+.win .vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--ease),transform 1s var(--ease)}
+.win .vw img.out{opacity:0;transform:scale(1.02)}
+.mon .neck{width:18%;height:56px;margin:auto;background:linear-gradient(180deg,#132a1d,#0b1610);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.mon .base{width:36%;height:12px;margin:auto;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#2b4434,#0e1f17);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.pctabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:30px}
+.pctabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font:600 15px Alexandria,sans-serif;cursor:pointer;transition:all .4s var(--ease)}
+.pctabs button[aria-selected=true]{background:var(--grad);color:#0f2218;border-color:transparent;box-shadow:0 0 22px rgba(166,196,144,.4)}
+.pccap{text-align:center;color:var(--mut);margin-top:14px;min-height:1.7em}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
+.pt{padding:24px}.pt b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}.pt p{color:var(--mut);font-size:15.5px;line-height:1.7}
+.howrun{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;margin-top:80px;align-items:center}
+.howrun ol{list-style:none;margin:0;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:14px}
+.howrun li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.howrun li::before{content:counter(r);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 17px Poppins,sans-serif;color:#0f2218;background:var(--grad);box-shadow:0 0 18px rgba(166,196,144,.35)}
+.howrun li b{display:block;font-size:17px;padding-top:8px}.howrun li>span>span{color:var(--mut);font-size:15.5px}
+.dsk{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#2d5a3d,#0b1a12 60%),#0b1a12;border:1px solid var(--line)}
+.dsk .ico{position:absolute;top:9%;right:7%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:500 13px Alexandria,sans-serif;text-shadow:0 1px 3px #000;padding:10px;border-radius:10px;animation:pick 4s ease-in-out infinite}
+.dsk .ico i{width:64px;height:64px;border-radius:16px;background:#0e1f17;border:1px solid rgba(207,227,187,.35);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.dsk .ico i .logo{width:44px}
+@keyframes pick{0%,40%{background:transparent}50%,90%{background:rgba(120,170,255,.28)}}
+.dsk .cur{position:absolute;top:32%;right:22%;width:22px;height:22px;animation:cur 4s ease-in-out infinite}
+@keyframes cur{0%{transform:translate(-120px,120px)}40%,100%{transform:translate(0,0)}}
+.dsk .bar{position:absolute;inset:auto 0 0 0;height:44px;background:rgba(10,18,14,.85);display:flex;justify-content:center;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.08)}
+.dsk .bar i{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.12)}.dsk .bar i.n{background:#0e1f17;border:1px solid rgba(207,227,187,.5);box-shadow:0 0 10px rgba(166,196,144,.5)}
+@media(max-width:900px){.desk .top{grid-template-columns:1fr}.pts{grid-template-columns:1fr;gap:12px;margin-top:40px}.howrun{grid-template-columns:1fr;margin-top:56px}.mon .scr{padding:6px;border-radius:12px}.tb{height:24px;font-size:10px}.tb span.c{width:30px;height:24px}.mon .neck{height:30px}.pctabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:22px -18px 0;padding:0 18px 6px;scrollbar-width:none}.pctabs button{flex:none}.stagepc{margin-top:30px}}
+</style>
+<section class="band desk" id="desktop"><div class="wrap">
+  <div class="top">
+    <div><span class="kick rv">جديد: نسخة الكمبيوتر</span><h2 class="rv">نمو صار على الكمبيوتر كمان</h2>
+    <p class="lead rv">نفس التطبيق بنفس الأقسام والألوان، بس بشاشة كبيرة وقائمة جانبية. مناسب لكاونتر المحل، وبيشتغل على ويندوز بلا إنترنت.</p></div>
+    <a class="btn g rv" href="#win-install">نزّل لويندوز</a>
+  </div>
+  <div class="stagepc"><div class="mon" id="mon">
+    <div class="scr"><div class="win">
+      <div class="tb"><span class="ti"><i></i>نمو للمحاسبة</span><span class="c">—</span><span class="c">☐</span><span class="c">✕</span></div>
+      <div class="vw" id="pcv"></div>
+    </div></div>
+    <div class="neck"></div><div class="base"></div>
+  </div></div>
+  <div class="pctabs" id="pct" role="tablist" aria-label="شاشات نسخة الكمبيوتر"></div>
+  <p class="pccap" id="pcc"></p>
+  <div class="pts">
+    <div class="pt glass rv"><b>شاشة أكبر، شغل أسرع</b><p>القائمة الجانبية دايماً قدامك، والمنتجات بتنعرض أربعة بالصف، والجداول كاملة بلا تمرير.</p></div>
+    <div class="pt glass rv" style="--d:.08s"><b>كيبورد وقارئ باركود</b><p>اكتب اسم المنتج أو الباركود بخانة البحث واكبس Enter. أغلب قارئات الباركود يلي بتنشبك USB بتكتب الرقم بنفس الخانة متل الكيبورد.</p></div>
+    <div class="pt glass rv" style="--d:.16s"><b>كل جهاز لحاله</b><p>البيانات بتنحفظ على الكمبيوتر نفسه، ولكل كمبيوتر سيريال تفعيل خاص فيه. الكمبيوتر والموبايل ما بيتزامنوا مع بعض.</p></div>
+  </div>
+  <div class="howrun">
+    <div class="dsk rv" aria-hidden="true">
+      <div class="ico"><i><span class="logo"></span></i>نمو للمحاسبة</div>
+      <svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
+      <div class="bar"><i></i><i></i><i class="n"></i><i></i></div>
+    </div>
+    <div>
+      <span class="kick rv">طريقة التشغيل</span>
+      <h3 class="rv" style="font-size:clamp(24px,3vw,32px);margin-bottom:24px">من سطح المكتب لأول فاتورة</h3>
+      <ol class="rv">
+        <li><span><b>افتح نمو</b><span>كبسة مزدوجة على أيقونة «نمو للمحاسبة» على سطح المكتب أو من قائمة ابدأ.</span></span></li>
+        <li><span><b>فعّل الكمبيوتر</b><span>بيطلعلك كود جهاز خاص بالكمبيوتر. ابعتلنا ياه عالواتساب ومنبعتلك سيريال الكمبيوتر.</span></span></li>
+        <li><span><b>أنشئ المحل</b><span>اسم المحل واسمك واسم مستخدم وكلمة سر، متل الموبايل بالضبط.</span></span></li>
+        <li><span><b>اشتغل متل الموبايل</b><span>كل خطوات قسم «تعلّم» تحت بتنطبق عالكمبيوتر، بس الأقسام بالقائمة الجانبية بدل الشريط السفلي.</span></span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
 <style>
 .learn .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
 .steps{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
@@ -225,6 +300,32 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .soon{font-size:13px;font-weight:600;color:#e6c370;border:1px solid #e6c370;border-radius:999px;padding:2px 12px}
 .note{font-size:13px;color:var(--mut);margin-top:18px}
 @media(max-width:760px){.dl .cards{grid-template-columns:1fr}}
+.dl .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dl .sz{font:500 13px Poppins,Alexandria,sans-serif;color:var(--mut);margin-inline-start:auto}
+.dl .req{color:var(--mut);font-size:13px}
+.ss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:22px;padding:clamp(24px,4vw,44px)}
+.ss h3{font-size:clamp(21px,2.4vw,27px);margin-bottom:12px}.ss p{color:var(--mut)}
+.ss ol{margin:16px 0 0;padding-inline-start:22px;color:var(--ink)}.ss li{margin-bottom:8px}
+.ss .hint{color:var(--s2);font-size:14px;margin-top:10px}
+.ssbox{position:relative;background:#0067c0;color:#fff;border-radius:6px;padding:34px 28px 24px;font:14px/1.6 "Segoe UI",Tahoma,Alexandria,sans-serif;box-shadow:0 30px 70px rgba(0,0,0,.55);min-height:330px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ssbox h4{margin:0;font:600 22px/1.3 "Segoe UI",Tahoma,Alexandria,sans-serif}
+.ssbox p{color:#fff;margin:0}
+.ssx{position:absolute;top:6px;left:8px;background:none;border:0;color:#fff;font-size:15px;opacity:.8}
+.ssbox .more{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;padding:6px 0;cursor:pointer;min-height:44px}
+.ssbox .det,.ssbox .run,.ssbox .ok{display:none}
+.ssbtn{margin-top:auto;align-self:stretch;display:flex;gap:8px;justify-content:flex-start;flex-direction:row-reverse}
+.ssbtn button{min-height:40px;padding:0 22px;background:#1a7fd6;border:1px solid rgba(255,255,255,.55);color:#fff;font:inherit;cursor:pointer}
+.ssbox[data-s="1"] .det,.ssbox[data-s="1"] .run{display:block}
+.ssbox[data-s="1"] .more{display:none}
+.ssbox[data-s="1"] .run{animation:glow 1.4s ease-in-out infinite;border-color:#fff}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,255,255,.45)}}
+.ssbox[data-s="2"]>*{display:none}.ssbox[data-s="2"] .ok{display:grid;place-items:center;flex:1;align-self:stretch;font-size:19px;font-weight:600}
+.ssbox[data-s="0"] .more{animation:glow 1.4s ease-in-out infinite;padding:4px 8px;border-radius:4px}
+.ssn{grid-column:1/-1;color:var(--mut);font-size:13px}
+@media(max-width:1000px){.dl .cards{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.ss{grid-template-columns:1fr}}
+@media(max-width:760px){.dl .cards{grid-template-columns:1fr}}
+
 </style>
 <section class="band dl" id="download"><div class="wrap">
   <span class="kick rv">التنزيل</span>
@@ -240,6 +341,19 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
       </ol>
       <a class="btn g" id="apk" href="https://github.com/mustafa7asansy/nemo-app/releases/latest/download/nemo-accounting.apk">تنزيل لأندرويد</a>
     </div>
+
+    <div class="card glass rv wincard" id="win-install" style="--d:.06s">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 13h7.5v7L3 19zM12 13h9v8l-9-1.3z"/></svg>ويندوز <small class="sz">حوالي 80 ميغا</small></h3>
+      <ol>
+        <li>كبوس «تنزيل لويندوز»، بينزل ملف <span dir="ltr">nemo-accounting-setup.exe</span>.</li>
+        <li>إذا قال المتصفح إنو الملف «غير شائع»، اختار «الاحتفاظ» (Keep).</li>
+        <li>افتح الملف، بتطلع رسالة حماية ويندوز الزرقا. شوف الشرح تحت.</li>
+        <li>بالمثبّت اختار مكان التثبيت أو خليه متل ما هو، وكبوس «تثبيت»، وبعدها «إنهاء».</li>
+        <li>بتلاقي أيقونة نمو على سطح المكتب. افتحها وفعّلها بكود الجهاز.</li>
+      </ol>
+      <a class="btn g" id="exe" href="https://github.com/mustafa7asansy/nemo-app/releases/latest/download/nemo-accounting-setup.exe">تنزيل لويندوز</a>
+      <small class="req">بيشتغل على Windows 10 و Windows 11 (64-بت).</small>
+    </div>
     <div class="card glass rv" style="--d:.12s">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>آيفون <span class="soon">قريباً</span></h3>
       <ol>
@@ -249,6 +363,29 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
       </ol>
       <a class="btn" href="https://wa.me/963943139191?text=%D8%A8%D8%AF%D9%8A%20%D9%86%D9%85%D9%88%20%D9%84%D9%84%D8%A2%D9%8A%D9%81%D9%88%D9%86">خبّروني لما تجهز</a>
     </div>
+  </div>
+  <div class="ss glass rv">
+    <div class="sstxt">
+      <span class="kick">رسالة الحماية أول مرة</span>
+      <h3>«حمى Windows جهاز الكمبيوتر» طبيعية، وهيك بتتخطاها</h3>
+      <p>ويندوز بيطلّع هالرسالة لأي برنامج جديد لسا ما عليه توقيع رقمي مدفوع. ما بتعني إنو في مشكلة بالملف، طالما نزّلته من موقعنا هون.</p>
+      <ol>
+        <li>كبوس على <b>«مزيد من المعلومات»</b> <span dir="ltr">(More info)</span>.</li>
+        <li>بيطلع زر جديد: <b>«التشغيل على أي حال»</b> <span dir="ltr">(Run anyway)</span>. كبوس عليه.</li>
+        <li>إذا سألك ويندوز «هل تريد السماح لهذا التطبيق بإجراء تغييرات؟»، اختار «نعم».</li>
+      </ol>
+      <p class="hint">جرّب بالشكل الأزرق: كبوس «مزيد من المعلومات».</p>
+    </div>
+    <div class="ssbox" id="ssb" data-s="0" dir="rtl">
+      <button class="ssx" aria-label="إغلاق" tabindex="-1">✕</button>
+      <h4>حمى Windows جهاز الكمبيوتر الخاص بك</h4>
+      <p>منع Microsoft Defender SmartScreen تطبيقًا غير معروف من البدء. قد يؤدي تشغيل هذا التطبيق إلى تعريض جهاز الكمبيوتر للخطر.</p>
+      <button class="more" id="ssm">مزيد من المعلومات</button>
+      <div class="det"><p>التطبيق: <span dir="ltr">nemo-accounting-setup.exe</span><br>الناشر: ناشر غير معروف</p></div>
+      <div class="ssbtn"><button class="run" id="ssr">التشغيل على أي حال</button><button>عدم التشغيل</button></div>
+      <div class="ok" id="ssok">✓ تمام، هلق بيفتح مثبّت نمو</div>
+    </div>
+    <small class="ssn">شكل تقريبي للرسالة؛ الكلام بيطلع بلغة ويندوز عندك (عربي أو إنكليزي).</small>
   </div>
 </div></section>
 
@@ -406,8 +543,10 @@ $('#track').addEventListener('click',e=>{const i=e.target.closest('img');if(i)zo
 $('#dlx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const Q=[
-['شو بيلزمني لشغّل نمو؟','موبايل أندرويد عادي. ما بيحتاج كمبيوتر ولا إنترنت، وفيك تطبع أو تبعت الفواتير PDF.'],
-['وين بتنحفظ بياناتي؟','على الموبايل نفسه. لهيك منصحك تحفظ نسخة احتياطية من الإعدادات بشكل دوري.'],
+['شو بيلزمني لشغّل نمو؟','موبايل أندرويد، أو كمبيوتر عليه Windows 10 أو 11. ما بيحتاج إنترنت، وفيك تطبع أو تبعت الفواتير PDF.'],
+['هل بتتزامن البيانات بين الموبايل والكمبيوتر؟','لا. كل جهاز بيحفظ بياناته عنده، وكل جهاز إله سيريال تفعيل خاص فيه. اختار الجهاز يلي بدك تشتغل عليه بالمحل.'],
+['ليش ويندوز بيقلّي إنو البرنامج غير معروف؟','لأنو نسخة الكمبيوتر لسا ما عليها توقيع رقمي مدفوع من Microsoft. كبوس «مزيد من المعلومات» وبعدها «التشغيل على أي حال». الشرح بالصور بقسم التنزيل.'],
+['وين بتنحفظ بياناتي؟','على الجهاز نفسه، موبايل كان أو كمبيوتر. لهيك منصحك تحفظ نسخة احتياطية من الإعدادات بشكل دوري.'],
 ['كيف بفعّل التطبيق؟','بتبعتلنا «كود الجهاز» يلي بيطلع أول ما تفتح التطبيق، ومنبعتلك سيريال تفعيل لهالجهاز. في سيريال تجريبي وسيريال دائم.'],
 ['بيشتغل بالدولار والليرة؟','إي. الأسعار بتنحفظ بالدولار، وبتبدّل العرض بين USD وSYP بكبسة، وبتعدّل سعر الصرف متى ما بدك.'],
 ['فيني أعطي الكاشير صلاحيات محدودة؟','إي. في أربع أدوار: المالك، الشريك، المحاسب، وموظف المبيعات. موظف المبيعات بيشوف شاشة البيع بس.'],
@@ -436,7 +575,25 @@ const tick=()=>{
   else{track.querySelectorAll('.fr').forEach(f=>{f.style.transform='';f.style.opacity=''})}
 };
 
-const MN=[['top','البداية','pos'],['tour','جولة','reports'],['features','المميزات','stock'],['learn','تعلّم','vouchers'],['download','تنزيل','cart']];
+
+const PC=[['pos_added','البيع','شاشة البيع: المنتجات أربعة بالصف، وخانة البحث جاهزة للباركود.'],['cart','السلة','السلة والخصم والزبون وطريقة الدفع بشاشة وحدة.'],['sold','الفاتورة','الفاتورة جاهزة للإرسال أو الحفظ PDF.'],['stock','المخزون','جدول المخزون كامل بكل الأعمدة.'],['reports','التقارير','كل أرقام الفترة قدامك بنظرة وحدة.'],['cfg','الإعدادات','المستخدمين والصلاحيات والتصنيفات وسعر الصرف.'],['activate','التفعيل','أول تشغيل: كود جهاز خاص بالكمبيوتر.']];
+let pcur=0,pauto;
+const pcv=$('#pcv'),pct=$('#pct');
+pct.innerHTML=PC.map((p,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${p[1]}</button>`).join('');
+pcv.innerHTML=`<img src="img/pc/${PC[0][0]}.webp" alt="${PC[0][1]}" width="1200" height="760">`;
+const pshow=i=>{pcur=(i+PC.length)%PC.length;pct.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===pcur));$('#pcc').textContent=PC[pcur][2];
+  const old=pcv.querySelector('img:last-child');if(old&&old.getAttribute('src').includes('/'+PC[pcur][0]+'.'))return;
+  const n=document.createElement('img');n.src=`img/pc/${PC[pcur][0]}.webp`;n.alt=PC[pcur][1];n.className='out';pcv.appendChild(n);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className='';if(old)old.classList.add('out')}));setTimeout(()=>{while(pcv.children.length>1)pcv.firstChild.remove()},900)};
+pct.addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(pauto);pshow(+b.dataset.i)}});
+pshow(0);
+if(!RM){const po=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(pauto);if(e.isIntersecting)pauto=setInterval(()=>pshow(pcur+1),4200)}),{threshold:.4});po.observe($('#mon'))}
+pcv.addEventListener('click',()=>zoom(`img/pc/${PC[pcur][0]}.webp`,PC[pcur][1]));pcv.style.cursor='zoom-in';
+const ssb=$('#ssb');$('#ssm').onclick=()=>ssb.dataset.s='1';$('#ssr').onclick=()=>{ssb.dataset.s='2';setTimeout(()=>ssb.dataset.s='0',3500)};
+const mon=$('#mon');
+const ptick=()=>{if(RM)return;const r=mon.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.9)));mon.style.transform=`rotateX(${(1-p)*24}deg) scale(${.86+p*.14}) translateY(${(1-p)*40}px)`;mon.style.opacity=.35+p*.65};
+addEventListener('scroll',()=>requestAnimationFrame(ptick),{passive:true});ptick();
+const MN=[['top','البداية','pos'],['tour','جولة','reports'],['desktop','كمبيوتر','stock'],['learn','تعلّم','vouchers'],['download','تنزيل','cart']];
 $('#mn').innerHTML=MN.map(m=>`<a href="#${m[0]}" data-s="${m[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[m[2]]}</svg>${m[1]}</a>`).join('');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.mnav a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 MN.forEach(m=>{const el=document.getElementById(m[0]);if(el)so.observe(el)});
