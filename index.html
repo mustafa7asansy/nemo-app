@@ -213,6 +213,25 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 @keyframes cur{0%{transform:translate(-120px,120px)}40%,100%{transform:translate(0,0)}}
 .dsk .bar{position:absolute;inset:auto 0 0 0;height:44px;background:rgba(10,18,14,.85);display:flex;justify-content:center;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.08)}
 .dsk .bar i{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.12)}.dsk .bar i.n{background:#0e1f17;border:1px solid rgba(207,227,187,.5);box-shadow:0 0 10px rgba(166,196,144,.5)}
+
+.dsk .ico{animation:none;transition:background .3s}
+.dsk[data-k="0"] .ico{animation:pick 3.6s ease-in-out infinite}
+.dsk .cur{animation:none;transition:transform 1.2s var(--ease),opacity .4s;transform:translate(-120px,120px)}
+.dsk[data-k="0"] .cur{animation:cur 3.6s ease-in-out infinite}
+.dsk:not([data-k="0"]) .cur{opacity:0}
+.dw{position:absolute;inset:6% 5% 18% 5%;border-radius:8px;overflow:hidden;background:#09120d;border:1px solid rgba(207,227,187,.25);box-shadow:0 24px 50px rgba(0,0,0,.6);transform-origin:88% 12%;transform:scale(.08);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.dsk:not([data-k="0"]) .dw{transform:none;opacity:1}
+.dw .tb{height:22px;font-size:10px}.dw .tb span.c{width:28px;height:22px}.dw .tb .ti i{width:12px;height:12px}
+.dv{position:relative;height:calc(100% - 22px)}
+.dv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s var(--ease)}
+.dsk[data-k="1"] .dv img[data-k="1"],.dsk[data-k="2"] .dv img[data-k="2"],.dsk[data-k="3"] .dv img[data-k="3"]{opacity:1}
+.dsk .prog{position:absolute;top:0;inset-inline:0;height:3px;background:rgba(255,255,255,.08)}
+.dsk .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--s3),var(--s2));box-shadow:0 0 10px var(--s2)}
+.dsk.run .prog i{animation:prog 3.6s linear forwards}
+@keyframes prog{to{width:100%}}
+#hsteps li{cursor:pointer;transition:opacity .4s}
+#hsteps.live li{opacity:.45}#hsteps.live li.on{opacity:1}
+#hsteps li.on::before{transform:scale(1.08);box-shadow:0 0 26px rgba(166,196,144,.7)}
 @media(max-width:900px){.desk .top{grid-template-columns:1fr}.pts{grid-template-columns:1fr;gap:12px;margin-top:40px}.howrun{grid-template-columns:1fr;margin-top:56px}.mon .scr{padding:6px;border-radius:12px}.tb{height:24px;font-size:10px}.tb span.c{width:30px;height:24px}.mon .neck{height:30px}.pctabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:22px -18px 0;padding:0 18px 6px;scrollbar-width:none}.pctabs button{flex:none}.stagepc{margin-top:30px}}
 </style>
 <section class="band desk" id="desktop"><div class="wrap">
@@ -236,15 +255,17 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
     <div class="pt glass rv" style="--d:.16s"><b>بلا إنترنت</b><p>نمو بيشتغل على الكمبيوتر مباشرة، فبتضل تبيع وتسجّل حتى لو انقطع النت.</p></div>
   </div>
   <div class="howrun">
-    <div class="dsk rv" aria-hidden="true">
+    <div class="dsk rv" id="dsk" data-k="0" aria-hidden="true">
       <div class="ico"><i><span class="logo"></span></i>نمو للمحاسبة</div>
+      <div class="dw"><div class="tb"><span class="ti"><i></i>نمو للمحاسبة</span><span class="c">—</span><span class="c">☐</span><span class="c">✕</span></div><div class="dv"><img data-k="1" src="img/pc/activate.webp" alt="" loading="lazy"><img data-k="2" src="img/pc/setup.webp" alt="" loading="lazy"><img data-k="3" src="img/pc/pos_added.webp" alt="" loading="lazy"></div></div>
+      <div class="prog"><i></i></div>
       <svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
       <div class="bar"><i></i><i></i><i class="n"></i><i></i></div>
     </div>
     <div>
       <span class="kick rv">طريقة التشغيل</span>
       <h3 class="rv" style="font-size:clamp(24px,3vw,32px);margin-bottom:24px">من سطح المكتب لأول فاتورة</h3>
-      <ol class="rv">
+      <ol class="rv" id="hsteps">
         <li><span><b>افتح نمو</b><span>كبسة مزدوجة على أيقونة «نمو للمحاسبة» على سطح المكتب أو من قائمة ابدأ.</span></span></li>
         <li><span><b>فعّل الكمبيوتر</b><span>بيطلعلك كود جهاز خاص بالكمبيوتر. ابعتلنا ياه عالواتساب ومنبعتلك سيريال الكمبيوتر.</span></span></li>
         <li><span><b>أنشئ المحل</b><span>اسم المحل واسمك واسم مستخدم وكلمة سر، متل الموبايل بالضبط.</span></span></li>
@@ -591,6 +612,13 @@ const ssb=$('#ssb');$('#ssm').onclick=()=>ssb.dataset.s='1';$('#ssr').onclick=()
 const mon=$('#mon');
 const ptick=()=>{if(RM)return;const r=mon.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.9)));mon.style.transform=`rotateX(${(1-p)*24}deg) scale(${.86+p*.14}) translateY(${(1-p)*40}px)`;mon.style.opacity=.35+p*.65};
 addEventListener('scroll',()=>requestAnimationFrame(ptick),{passive:true});ptick();
+
+const dsk=$('#dsk'),hs=$('#hsteps'),hli=[...hs.children];let hk=0,ht;
+const hset=k=>{hk=k%4;dsk.dataset.k=hk;hli.forEach((l,i)=>l.classList.toggle('on',i===hk));dsk.classList.remove('run');void dsk.offsetWidth;dsk.classList.add('run');clearTimeout(ht);if(!RM)ht=setTimeout(()=>hset(hk+1),3600)};
+hs.classList.add('live');
+hli.forEach((l,i)=>l.addEventListener('click',()=>hset(i)));
+const ho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)hset(hk);else clearTimeout(ht)}),{threshold:.3});ho.observe(dsk);
+if(RM)hset(0);
 const MN=[['top','البداية','pos'],['tour','جولة','reports'],['desktop','كمبيوتر','stock'],['learn','تعلّم','vouchers'],['download','تنزيل','cart']];
 $('#mn').innerHTML=MN.map(m=>`<a href="#${m[0]}" data-s="${m[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[m[2]]}</svg>${m[1]}</a>`).join('');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.mnav a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
