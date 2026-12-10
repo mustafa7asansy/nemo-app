@@ -1,44 +1,40 @@
-// عرض الشرح المشترك حسب الجهاز (موبايل أو كمبيوتر) + التنقل والتكبير
+// عارض الشرح: قسم واحد بكل مرة، بلا تمرير طويل
 {
 const $ = s => document.querySelector(s);
 const D = document.body.classList.contains('pc') ? 'pc' : 'm';
-const V = window.GVARS[D];
-const fill = t => {
-  if (t && typeof t === 'object') t = t[D] || '';
-  return String(t).replace(/\{(\w+)\}/g, (m, k) => (V[k] != null ? V[k] : m));
+const V = window.GVARS[D], G = window.GUIDE, IC = window.GICONS;
+const fill = t => String(t && typeof t === 'object' ? (t[D] || '') : t).replace(/\{(\w+)\}/g, (m, k) => (V[k] != null ? V[k] : m));
+const src = k => `img/${D}/${k}.webp`;
+const tabs = $('#vtabs'), box = $('#vimg'), view = box.querySelector('.sc, .vw'), txt = $('#vtxt');
+tabs.innerHTML = G.map((g, i) => `<button role="tab" aria-selected="false" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[g.ic]}</svg>${g.t}</button>`).join('');
+view.innerHTML = `<img src="${src(G[0].img)}" alt="${G[0].t}">`;
+let cur = 0;
+const show = (i, focus) => {
+  cur = (i + G.length) % G.length; const g = G[cur];
+  tabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === cur));
+  const tb = tabs.children[cur]; if (focus) tb.focus();
+  tabs.scrollTo({ left: tb.offsetLeft - tabs.clientWidth / 2 + tb.clientWidth / 2, behavior: 'smooth' });
+  txt.innerHTML = `<span class="vn">${cur + 1} من ${G.length}</span><h3>${g.t}</h3><ol>${g.p.map(fill).filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ol>`;
+  const old = view.querySelector('img:last-child');
+  if (old && old.getAttribute('src') === src(g.img)) return;
+  const n = new Image(); n.src = src(g.img); n.alt = g.t; n.className = 'out'; view.appendChild(n);
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { n.className = ''; if (old) old.classList.add('out'); setTimeout(() => { while (view.children.length > 1) view.firstChild.remove(); }, 600); }));
+  n.complete ? go() : (n.onload = go, n.onerror = go);
 };
-const frame = (k, alt) => D === 'm'
-  ? `<div class="phone"><div class="sc"><img src="img/m/${k}.webp" alt="${alt}" width="600" height="1260" loading="lazy" decoding="async"></div></div>`
-  : `<div class="win"><div class="tb"><span class="ti"><i></i>نمو للمحاسبة</span><span class="c">—</span><span class="c">☐</span><span class="c">✕</span></div><div class="vw"><img src="img/pc/${k}.webp" alt="${alt}" width="1200" height="760" loading="lazy" decoding="async"></div></div>`;
-const tbl = t => `<div class="xtab"><table><caption>مثال على شكل ملف الإكسل</caption><tr>${t[0].map(x => `<th>${x}</th>`).join('')}</tr>${t.slice(1).map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
-let n = 0;
-$('#guide').innerHTML = window.GUIDE.map((c, ci) => `<section class="chap" id="g-${c.id}"><header><b>${String(ci + 1).padStart(2, '0')}</b><h2>${c.t}</h2><p>${fill(c.d)}</p></header>` +
-  c.s.map(s => {
-    const items = s.p.map(fill).filter(Boolean);
-    return `<article class="st glass rv"><div class="shot${s.img2 ? ' two' : ''}" role="button" tabindex="0" aria-label="تكبير الصورة">${frame(s.img, s.t)}${s.img2 ? frame(s.img2, s.t) : ''}</div>` +
-      `<div><h3><i>${++n}</i>${fill(s.t)}</h3><ol>${items.map(x => `<li>${x}</li>`).join('')}</ol>${s.table ? tbl(s.table) : ''}${s.tip ? `<div class="tip">${fill(s.tip)}</div>` : ''}</div></article>`;
-  }).join('') + '</section>').join('');
-$('#gnav').innerHTML = window.GUIDE.map(c => `<a href="#g-${c.id}" data-c="${c.id}">${c.t}</a>`).join('');
-
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
-document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.observe(el));
-
-const gl = [...document.querySelectorAll('#gnav a')];
-const so = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const id = e.target.id.slice(2);
-  gl.forEach(a => { const on = a.dataset.c === id; a.classList.toggle('on', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' }); });
-}), { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll('.chap').forEach(c => so.observe(c));
-
-const mn = [...document.querySelectorAll('.mnav a')];
-const mo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mn.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-mn.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) mo.observe(t); });
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+tabs.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k) { e.preventDefault(); show(cur + k, true); } });
+$('#vprev').onclick = () => show(cur - 1);
+$('#vnext').onclick = () => show(cur + 1);
+let x0 = 0, y0 = 0, swiped = false;
+view.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false; }, { passive: true });
+view.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(cur + (dx > 0 ? 1 : -1)); } });
+show(0);
 
 const dlg = $('#dlg'), dli = $('#dli');
-const zoom = img => { if (!img) return; dli.src = img.src; dli.alt = img.alt; try { dlg.showModal(); } catch (e) {} };
-document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) zoom(e.target.closest('img') || s.querySelector('img')); });
-document.addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('.shot'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoom(s.querySelector('img')); } });
+box.addEventListener('click', () => { if (swiped) return; const i = view.querySelector('img:last-child'); dli.src = i.src; dli.alt = i.alt; try { dlg.showModal(); } catch (e) {} });
+box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.click(); } });
 $('#dlx').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const ss = $('#ssb');
+if (ss) { $('#ssm').onclick = () => ss.dataset.s = '1'; $('#ssr').onclick = () => { ss.dataset.s = '2'; setTimeout(() => ss.dataset.s = '0', 3500); }; }
 }
